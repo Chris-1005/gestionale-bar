@@ -197,6 +197,7 @@ oltre a questi 3 parametri si potrà filtrare ancor di più grazie all'inserimen
 - **Dettagli** = farà aprire la schermata con tutti i dettagli dei vari prodotti con sola visualizzazione quindi riutilizzando la vecchia schermata di inserimento ma rendendo tutto a sola lettura
 - **Modifica** = farà aprire la schermata di inserimento però stavolta al posto di inserire nel database semplicemente faremo un UPDATE quindi un aggiornamento. Sarà possibile modificare tutto del prodotto, a partire dal fornitore fino alla stessa fattura  
 
+l'altro pulsante aggiuntivo è **Elimina** che ti permette di eliminare un acquisto per intero.
 ### TRASFORMAZIONI DEI MOCKUP TRAMITE IA
 ho fatto sviluppare all'IA le parti grafiche sviluppate e più o meno il risultato finale sarà del tipo:
 ![MOCKUP IA HOME](mockup/home.jpeg)
@@ -205,6 +206,13 @@ ho fatto sviluppare all'IA le parti grafiche sviluppate e più o meno il risulta
 ![MOCKUP IA RICERCA E MODIFICA FORNITORI](mockup/ricerca_modifica_prodotti.jpeg)
 
 è una simulazione quindi alcuni dati all'interno delle schermate sono mancanti. Tutti i dati reali sono scritti sopra.
+
+## BACKUP E SALVATAGGIO DATI
+per il backup e salvataggio dati ci saranno un pulsante per esportare il db e quindi fare un backup manuale mentre in automatico verrà fatto un backup ad ogni chiusura del programma e verranno salvati solo gli ultimi 5/6 backup, tutti gli altri poi cancellati. In caso di necessità è possibile inserire anche un backup automatico ogni n minuti. I pulsanti in totale saranno 3:
+- **ESPORTA** = ti permette di fare un backup manuale
+- **RIPRISTINA ULTIMO BACKUP** = ti permette di ripristinare i dati all'ultimo backup effettuato in caso di errore. Sarà richiesto un doppio controllo in tal caso dato che si tratta di un'operazione abbastanza rischiosa dove vengono trattati i dati.
+
+backup automatici e quelli alla chiusura invece vengono fatti in background.
 
 
 
