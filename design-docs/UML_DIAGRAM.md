@@ -46,16 +46,35 @@ class RigaAcquisto{
     -double costoNettoConfezione
     -double scartoPercentuale
     -Double prezzoKgDaFatturaNetto
-    +RigaAcquisto(int idRigaAcquisto, String reparto ... )
-    +RigaAcquisto(String reparto, double quantita ... )
+    +RigaAcquisto(int idRigaAcquisto, Prodotto prodotto, String reparto, ...)
+    +RigaAcquisto(Prodotto prodotto, String reparto, double quantita, ...)
+    +pesoTotale() double
+    +pesoNetto() double
+    +costoIvatoPerConfezione() double
+    +costoTotaleIvato() double
+    +costoTotaleNetto() double
+    +valoreIva() double
+    +totaleValoreIva() double
+    +prezzoKgDaFatturaIvato() Double
+    +controlloPrezzoKgDaFatturaIvato() double
+    +controlloPrezzoKgDaFatturaNetto() double
+    +calcolaSconto() Double
+    +costoReale(boolean ivato) double
+    +costoRealePerUnita(boolean ivato) double
+    +costoRealeAlKg(boolean ivato) double
+    +costoRealePerUnitaAlKg(boolean ivato) double
+    -scorporaIva(double importoIvato, int aliquota)$ double
+    +costoNettoPerConfezione(double costoIvatoConfezione, int aliquota)$ double
+    +prezzoKgDaFatturaNetto(double prezzoKgDaFatturaIvato, int aliquota)$ double
+    +calcolaScartoPercentuale(double pesoLordo, double pesoNetto)$ double
 }
 
 class Prodotto{
     -int idProdotto
     -String nomeProdotto
     -String produttore
-    +Prodotto(int idProdotto, String nomeProdotto, String Produttore)
-    +Prodotto(String nomeProdotto, String Produttore)
+    +Prodotto(int idProdotto, String nomeProdotto, String produttore)
+    +Prodotto(String nomeProdotto, String produttore)
     +toString() String
 }
 
