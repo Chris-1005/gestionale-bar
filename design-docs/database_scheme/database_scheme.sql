@@ -2,7 +2,7 @@ PRAGMA foreign_keys = ON;
 
 --1 FORNITORI
 
-CREATE TABLE Fornitore(
+CREATE TABLE IF NOT EXISTS Fornitore(
 id_f INTEGER PRIMARY KEY AUTOINCREMENT,
 ragione_sociale TEXT NOT NULL UNIQUE,
 p_iva TEXT NOT NULL UNIQUE,
@@ -25,7 +25,7 @@ reparto TEXT NOT NULL DEFAULT 'ENTRAMBI'
 );
 
 --2 TESTATA FATTURA (ACQUISTO)
-CREATE TABLE Acquisto(
+CREATE TABLE IF NOT EXISTS Acquisto(
 id_a INTEGER PRIMARY KEY AUTOINCREMENT,
 id_fornitore INTEGER NOT NULL,
 numero_fattura TEXT NOT NULL,
@@ -37,20 +37,23 @@ UNIQUE (id_fornitore, numero_fattura, data_acquisto)
 );
 
 --3 ANAGRAFICA PRODOTTI
-CREATE TABLE Prodotto(
+CREATE TABLE IF NOT EXISTS Prodotto(
 id_p INTEGER PRIMARY KEY AUTOINCREMENT,
-nome TEXT NOT NULL,
-produttore TEXT
+nome TEXT NOT NULL CHECK(LENGTH(TRIM(nome)) > 0),
+produttore TEXT CHECK (produttore IS NULL OR LENGTH(TRIM(produttore)) > 0)
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS idx_prodotto_unico
+ON Prodotto (LOWER(nome), LOWER(COALESCE(produttore, '')));
+
 --4 RIGHE DI DETTAGLIO DELLA FATTURA(campi dell'acquisto)
-CREATE TABLE RigaAcquisto(
+CREATE TABLE IF NOT EXISTS RigaAcquisto(
 id_ra INTEGER PRIMARY KEY AUTOINCREMENT,
 id_acquisto INTEGER NOT NULL,
 id_prodotto INTEGER NOT NULL,
 reparto TEXT NOT NULL CHECK (reparto IN ('BAR', 'CUCINA', 'ENTRAMBI')),
 quantita REAL NOT NULL CHECK (quantita > 0 ),
-unita TEXT NOT NULL,
+unita TEXT NOT NULL CHECK(unita IN('KG','G','L','ML','PZ')),
 peso_confezione REAL NOT NULL CHECK(peso_confezione > 0),
 aliquota INTEGER NOT NULL CHECK (aliquota IN (4,5,10,22)),
 costo_netto_confezione REAL NOT NULL CHECK (costo_netto_confezione > 0),
